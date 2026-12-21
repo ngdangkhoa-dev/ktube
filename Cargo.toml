@@ -1,0 +1,15 @@
+[package]
+name = "ktube"
+version = "0.2.0"
+edition = "2021"
+description = "Ktube — local-first YouTube desk app in Rust (official embed, local library/queue/timestamp notes)"
+license = "MIT"
+readme = "README.md"
+keywords = ["youtube", "local-first", "rust", "video", "notes"]
+categories = ["multimedia::video"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
