@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ktube</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+</head>
+<body>
+<!-- Masthead: full-width, like a normal video app. Ktube brand/assets only. -->
+<header class="masthead">
+  <div class="mh-left">
+    <button id="menuBtn" class="icon-btn" title="Menu" aria-label="Menu"></button>
+    <a class="brand" href="#/" id="brandHome" title="Trang chủ Ktube">
+      <img src="/logo.svg" alt=""><span class="brand-word">Ktube</span><sup>VN</sup>
+    </a>
+  </div>
+  <div class="mh-center">
+    <div class="search-wrap">
+      <form id="searchForm" class="searchbar" role="search">
+        <span class="search-lead" id="searchLead"></span>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Tìm kiếm" aria-label="Tìm kiếm">
+        <button type="button" id="searchClear" class="search-clear" title="Xoá" hidden></button>
+        <button type="submit" class="search-go" title="Tìm kiếm" aria-label="Tìm kiếm"></button>
+      </form>
+      <div id="suggest" class="suggest" hidden></div>
+    </div>
+    <button id="voiceBtn" class="icon-btn voice" title="Tìm kiếm bằng giọng nói" aria-label="Tìm kiếm bằng giọng nói"></button>
+  </div>
+  <div class="mh-right">
+    <button id="mobileSearchBtn" class="icon-btn only-mobile" title="Tìm kiếm" aria-label="Tìm kiếm"></button>
+    <button id="createBtn" class="create-btn" title="Tạo"><span class="create-ico"></span>Tạo</button>
+    <button id="bellBtn" class="icon-btn bell" title="Thông báo" aria-label="Thông báo">
+      <span class="bell-ico"></span><span id="bellBadge" class="bell-badge" hidden>9+</span>
+    </button>
+    <button id="avatarBtn" class="avatar avatar-btn" title="Hồ sơ local" aria-label="Hồ sơ local">K</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="guide" id="guide" aria-label="Điều hướng">
+    <nav class="guide-nav" id="mainNav">
+      <button data-view="home"><span class="ico" data-ico="home"></span><span class="lbl">Trang chủ</span></button>
+      <button data-view="shorts"><span class="ico" data-ico="shorts"></span><span class="lbl">Shorts</span></button>
+      <button data-view="subs"><span class="ico" data-ico="subs"></span><span class="lbl">Kênh đăng ký</span></button>
+      <div class="guide-sep"></div>
+      <button data-view="library" class="guide-you"><span class="lbl">Bạn</span><span class="ico chev" data-ico="chevR"></span></button>
+      <button data-view="history"><span class="ico" data-ico="history"></span><span class="lbl">Video đã xem</span></button>
+      <button data-view="queue"><span class="ico" data-ico="queue"></span><span class="lbl">Hàng đợi</span><span class="count" id="queueCount"></span></button>
+      <button data-view="liked"><span class="ico" data-ico="like"></span><span class="lbl">Video đã thích</span></button>
+      <button data-view="research"><span class="ico" data-ico="note"></span><span class="lbl">Research</span></button>
+      <div id="guidePlaylists"></div>
+    </nav>
+    <div class="guide-section" id="guideSubsSection">
+      <div class="guide-title">Kênh đăng ký</div>
+      <div id="sideSubs" class="side-subs"></div>
+    </div>
+    <div class="guide-section guide-tools">
+      <button id="importBtn" class="guide-tool"><span class="ico" data-ico="import"></span>Nhập đăng ký</button>
+      <input id="importFile" type="file" accept=".csv,.opml,.xml,.json,.txt" hidden>
+      <button id="refreshBtn" class="guide-tool"><span class="ico" data-ico="refresh"></span>Làm mới feed kênh</button>
+      <button id="themeBtn" class="guide-tool"><span class="ico" data-ico="moon"></span>Giao diện <span id="themeLbl">Tối</span></button>
+      <button id="settingsBtn" class="guide-tool"><span class="ico" data-ico="gear"></span>Cài đặt / API key</button>
+    </div>
+    <div class="guide-foot">
+      Ktube local · phát bằng trình phát chính thức của YouTube.
+      Quảng cáo/Premium theo tài khoản YouTube của bạn.
+      Thư viện, lịch sử, ghi chú nằm trên máy này.
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main" id="main">
+    <div class="chips-bar" id="chipsBar">
+      <button class="chips-arrow left" id="chipsLeft" aria-label="Cuộn trái" hidden></button>
+      <div class="chips" id="chips">
+        <button data-chip="all" class="active">Tất cả</button><button data-chip="game">Trò chơi</button>
+        <button data-chip="music">Âm nhạc</button><button data-chip="mix">Danh sách kết hợp</button>
+        <button data-chip="live">Trực tiếp</button><button data-chip="sport">Thể thao</button>
+        <button data-chip="roblox">Roblox</button><button data-chip="football">Bóng đá</button>
+        <button data-chip="anime">Hoạt hình</button><button data-chip="recent">Mới tải lên gần đây</button>
+        <button data-chip="subs">Kênh đăng ký</button><button data-chip="library">Thư viện</button>
+        <button data-chip="history">Đã xem</button><button data-chip="notes">Có ghi chú</button>
+        <button data-chip="smart">Dành cho bạn</button><button data-chip="new">Đề xuất mới</button>
+      </div>
+      <button class="chips-arrow right" id="chipsRight" aria-label="Cuộn phải"></button>
+    </div>
+
+    <section id="view-home" class="view">
+      <div id="feedGrid" class="feed-grid"></div>
+      <div id="feedEmpty" class="empty" hidden>
+        <h2>Feed của bạn đang trống</h2>
+        <p>Nhập danh sách kênh đăng ký (Google Takeout CSV / OPML / NewPipe / FreeTube JSON),
+           feed sẽ lấy video mới qua RSS chính thức của YouTube. Hoặc dán link video để phát và lưu vào thư viện.</p>
+        <div class="empty-actions">
+          <button class="btn-solid" id="emptyImport">Nhập đăng ký</button>
+          <button class="btn-tonal" id="emptyPaste">Dán link video</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-shorts" class="view shorts-view" hidden>
+      <div id="shortsFeed" class="shorts-feed"></div>
+    </section>
+
+    <section id="view-search" class="view narrow" hidden>
+      <div class="search-filters" id="searchFilters">
+        <button data-sf="all" class="active">Tất cả</button><button data-sf="video">Video</button>
+        <button data-sf="channel">Kênh</button><button data-sf="shorts">Shorts</button>
+        <button data-sf="recent">Mới nhất</button><button data-sf="notes">Có ghi chú</button>
+      </div>
+      <div id="searchList" class="search-list"></div>
+      <div id="searchEmpty" class="empty" hidden><h2>Không có kết quả local</h2>
+        <p>Thêm YouTube Data API key của riêng bạn trong Cài đặt để tìm toàn YouTube trong app,
+           hoặc dán thẳng link video vào ô tìm kiếm.</p></div>
+    </section>
+
+    <section id="view-subs" class="view" hidden>
+      <div id="subsStrip" class="subs-strip"></div>
+      <div class="page-head">
+        <h1>Mới nhất</h1>
+        <div class="head-actions">
+          <button id="subsLayoutBtn" class="btn-tonal small">Dạng danh sách</button>
+          <button id="refreshFeed2" class="btn-tonal small">Làm mới feed</button>
+        </div>
+      </div>
+      <form id="addChannelForm" class="inline-form">
+        <input id="channelInput" placeholder="Dán link kênh youtube.com/@ten hoặc channel ID (UC…)">
+        <button class="btn-solid" type="submit">Đăng ký local</button>
+      </form>
+      <div id="subsGrid" class="feed-grid"></div>
+      <h2 class="section-title">Tất cả kênh đăng ký</h2>
+      <div id="channelGrid" class="channel-grid"></div>
+    </section>
+
+    <section id="view-library" class="view narrow" hidden>
+      <div class="you-head">
+        <div class="avatar you-avatar">K</div>
+        <div><h1>Ktube local</h1><div class="muted">@ktube-local · dữ liệu trên máy này</div>
+        <div class="you-links"><button id="youImport">Nhập đăng ký</button><span>·</span>
+        <button id="youSettings">Cài đặt</button></div></div>
+      </div>
+      <div id="youShelves"></div>
+    </section>
+
+    <section id="view-history" class="view narrow" hidden>
+      <div class="page-head"><h1>Nhật ký xem</h1></div>
+      <div class="history-layout">
+        <div id="historyList" class="rows"></div>
+        <aside class="history-side">
+          <div class="searchbar mini"><span class="hs-ico"></span>
+            <input id="historySearch" type="search" placeholder="Tìm kiếm trong nhật ký xem"></div>
+          <button id="clearHistory" class="side-link">Xoá toàn bộ nhật ký xem</button>
+          <button id="pauseHistory" class="side-link">Tạm dừng lưu nhật ký xem</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-playlist" class="view playlist-view" hidden>
+      <div class="playlist-hero" id="playlistHero"></div>
+      <div id="playlistRows" class="rows numbered"></div>
+    </section>
+
+    <section id="view-research" class="view narrow" hidden>
+      <div class="page-head"><h1>Research workspace</h1>
+        <button id="exportNotes" class="btn-tonal small">Xuất ghi chú Markdown</button></div>
+      <p class="muted">Ghi chú theo mốc thời gian, gắn project/tag. Dữ liệu trong
+        <code>data/ktube.json</code> trên máy này.</p>
+      <div id="researchList" class="rows"></div>
+    </section>
+
+    <section id="view-watch" class="view watch" hidden>
+      <div class="watch-main" id="watchMain">
+        <div class="player-wrap" id="playerWrap"><div id="player"></div></div>
+        <h1 id="nowTitle" class="watch-title">—</h1>
+        <div class="watch-bar">
+          <div class="channel-line">
+            <div class="avatar sm" id="nowAvatar">K</div>
+            <div class="channel-meta"><div id="nowChannel" class="channel-name">—</div>
+              <div id="nowSub" class="muted small"></div></div>
+            <button id="subscribeBtn" class="subscribe">Đăng ký</button>
+          </div>
+          <div class="watch-actions">
+            <div class="segmented">
+              <button id="likeBtn" title="Thích (local)"></button>
+              <span class="seg-sep"></span>
+              <button id="dislikeBtn" title="Không thích (local)"></button>
+            </div>
+            <button id="shareBtn" class="action-pill"></button>
+            <button id="saveBtn" class="action-pill"></button>
+            <button id="theatreBtn" class="action-pill" title="Chế độ rạp hát (t)"></button>
+            <button id="watchMenuBtn" class="action-pill round" title="Thêm" aria-label="Thêm"></button>
+          </div>
+        </div>
+        <div class="desc-card" id="descCard" tabindex="0"></div>
+        <section class="notes" id="notesCard">
+          <div class="card-head"><h2>Ghi chú theo mốc thời gian</h2><span id="clock" class="clock">0:00</span></div>
+          <form id="noteForm" class="note-form">
+            <div class="avatar sm">K</div>
+            <input id="noteInput" placeholder="Thêm ghi chú tại thời điểm hiện tại…">
+            <input id="noteTag" placeholder="tag / project" class="tag-input">
+            <button class="btn-solid" type="submit">Ghi chú</button>
+          </form>
+          <ul id="noteList" class="note-list"></ul>
+          <p id="noteEmpty" class="muted small">Chưa có ghi chú. Bấm mốc giờ để nhảy đoạn.</p>
+        </section>
+        <section class="comments-note">
+          <h2>Bình luận</h2>
+          <p class="muted">Bình luận nằm trên YouTube — Ktube không cào dữ liệu bình luận.
+            <button id="openComments" class="link-btn">Mở video trên YouTube</button></p>
+        </section>
+      </div>
+      <aside class="upnext" id="upNext">
+        <div class="upnext-chips" id="upNextChips">
+          <button data-uf="all" class="active">Tất cả</button>
+          <button data-uf="channel">Từ kênh này</button>
+          <button data-uf="queue">Hàng đợi</button>
+          <button data-uf="notes">Có ghi chú</button>
+        </div>
+        <div id="upNextList" class="rows compact"></div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button data-view="home"><span class="ico" data-ico="home"></span>Trang chủ</button>
+  <button data-view="shorts"><span class="ico" data-ico="shorts"></span>Shorts</button>
+  <button id="mobileCreate" class="mobile-create" aria-label="Tạo"><span class="ico" data-ico="plus"></span></button>
+  <button data-view="subs"><span class="ico" data-ico="subs"></span>Kênh đăng ký</button>
+  <button data-view="library"><span class="ico" data-ico="library"></span>Bạn</button>
+</nav>
+
+<div id="menuPop" class="menu-pop" hidden></div>
+<div id="miniplayer" class="miniplayer" hidden>
+  <div class="mini-head"><span id="miniTitle"></span>
+    <button id="miniExpand" title="Mở rộng"></button>
+    <button id="miniClose" title="Đóng"></button></div>
+  <div class="mini-body" id="miniBody"></div>
+</div>
+
+<dialog id="saveDlg">
+  <div class="dlg">
+    <div class="dlg-head"><h2>Lưu vào…</h2><button id="saveDlgClose" class="icon-btn" aria-label="Đóng"></button></div>
+    <div id="saveList" class="save-list"></div>
+    <form id="newPlaylistForm" class="new-playlist">
+      <input id="newPlaylistName" placeholder="Tên danh sách phát mới">
+      <button class="btn-solid" type="submit">Tạo</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="settingsDlg">
+  <div class="dlg settings-dlg">
+    <div class="dlg-head"><h2>Cài đặt Ktube local</h2><button id="settingsClose" class="icon-btn" aria-label="Đóng"></button></div>
+    <section class="settings-card">
+      <h3>Tìm kiếm toàn YouTube (tuỳ chọn)</h3>
+      <p class="muted small">Không có key vẫn dùng feed RSS + tìm kiếm local. Key là của riêng bạn, chỉ lưu trong file dữ liệu trên máy này.</p>
+      <div id="apiWizard" class="wizard">
+        <ol>
+          <li>Mở <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud Console</a>, tạo/chọn project và bật <strong>YouTube Data API v3</strong>.</li>
+          <li>Vào <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> → Create credentials → API key.</li>
+          <li>Khuyến nghị giới hạn key chỉ cho YouTube Data API v3, rồi dán vào đây và bấm Kiểm tra.</li>
+        </ol>
+      </div>
+      <label>YouTube Data API key
+        <input id="apiKeyInput" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false"></label>
+      <div class="dlg-actions left">
+        <button id="testApiKey" class="btn-tonal" type="button">Kiểm tra key</button>
+        <button id="removeApiKey" class="btn-tonal" type="button">Xoá key</button>
+        <span id="apiKeyStatus" class="muted small" role="status"></span>
+      </div>
+    </section>
+    <section class="settings-card">
+      <h3>Cache local</h3>
+      <p id="cacheStats" class="muted small">Đang đọc dung lượng cache…</p>
+      <label>Hạn mức cache (MB, 16–8192)
+        <input id="cacheQuotaInput" type="number" min="16" max="8192" step="16"></label>
+      <div class="dlg-actions left">
+        <button id="pruneCache" class="btn-tonal" type="button">Dọn theo hạn mức</button>
+        <button id="clearCache" class="btn-tonal danger" type="button">Xoá toàn bộ cache</button>
+      </div>
+      <p class="muted small">Cache gồm thumbnail, RSS kênh và oEmbed. Xoá cache không xoá thư viện, lịch sử hay ghi chú.</p>
+    </section>
+    <section class="settings-card">
+      <h3>Metadata offline & đề xuất local</h3>
+      <p id="metadataStats" class="muted small"></p>
+      <label class="check-row"><input type="checkbox" id="smartRecommendSet"> Đề xuất thông minh trên máy này (lịch sử/thích/ghi chú, không gửi hồ sơ đi)</label>
+      <div class="dlg-actions left">
+        <button id="exportMetadata" class="btn-tonal" type="button">Xuất metadata JSON</button>
+        <button id="importMetadataBtn" class="btn-tonal" type="button">Nhập metadata JSON</button>
+        <input id="importMetadataFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <label class="check-row"><input type="checkbox" id="autoNextSet"> Tự phát video kế trong hàng đợi</label>
+    <label class="check-row"><input type="checkbox" id="pauseHistorySet"> Tạm dừng lưu nhật ký xem</label>
+    <p class="muted small">Playback luôn là trình phát chính thức của YouTube; app không chặn quảng cáo, không tải video, không giả Premium.</p>
+    <div class="dlg-actions"><button id="cancelSettings" class="btn-tonal" type="button">Đóng</button>
+      <button id="saveSettings" class="btn-solid" type="button">Lưu</button></div>
+  </div>
+</dialog>
+<dialog id="importDlg">
+  <div class="dlg import-dlg">
+    <div class="dlg-head"><h2>Nhập đăng ký một chạm</h2><button id="importDlgClose" class="icon-btn" aria-label="Đóng"></button></div>
+    <p class="muted">Kéo-thả file, chọn nhiều file, dán từ clipboard, hoặc dán danh sách link. Hỗ trợ Google Takeout CSV, OPML/XML, NewPipe/FreeTube JSON, bookmark HTML, TXT chứa link kênh/video/@handle/channel ID.</p>
+    <div id="importDrop" class="import-drop" tabindex="0">
+      <strong>Kéo file vào đây</strong><span>hoặc bấm để chọn file</span>
+      <input id="importDlgFile" type="file" accept=".csv,.opml,.xml,.json,.txt,.html,.htm" multiple hidden>
+    </div>
+    <label>Hoặc dán link / danh sách tại đây
+      <textarea id="importPaste" rows="6" placeholder="https://www.youtube.com/@kenh&#10;UCxxxxxxxxxxxxxxxxxxxxxx&#10;https://youtu.be/VIDEO_ID"></textarea></label>
+    <div id="importPreview" class="muted small" role="status"></div>
+    <div class="dlg-actions left">
+      <button id="importClipboard" class="btn-tonal" type="button">Dán từ clipboard</button>
+      <span class="spacer"></span>
+      <button id="importCancel" class="btn-tonal" type="button">Huỷ</button>
+      <button id="importRun" class="btn-solid" type="button">Nhập ngay</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<!-- iframe_api is loaded lazily on hover/play (perf) -->
+<script src="/app.js"></script>
+</body>
+</html>
