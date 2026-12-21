@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ktube">
+  <rect x="8" y="24" width="112" height="80" rx="24" fill="#e62117"/>
+  <path d="M42 40v48M42 64l24-24M50 58l24 30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 52l22 12-22 12z" fill="#fff"/>
+</svg>
